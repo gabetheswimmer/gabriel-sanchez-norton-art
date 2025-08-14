@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gabriel Sanchez — Art Shop</title>
+  <meta name="description" content="Original artwork by Gabriel Sanchez. Simple shop with contact + Venmo." />
+</head>
+<body>
+  <!-- Header, Hero, Shop remain unchanged except for updated links -->
+  <header>
+    <nav>
+      <a class="btn" href="https://venmo.com/swimmer_1" target="_blank" rel="noopener">Venmo / Donate</a>
+    </nav>
+  </header>
+
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <div class="hero-card">
+      <p class="note">This basic site uses email (free + simple) to handle orders. “Buy” opens a pre-filled email. You can also send payment or donations via Venmo (to help fund my artist life) after I confirm availability.</p>
+      <div style="display:grid; gap:10px;">
+        <a class="btn" href="mailto:gabesanchez2018@gmail.com?subject=Commission%20Inquiry%20—%20Gabriel%20Sanchez%20Art&body=Hi%20Gabriel%2C%20I%27d%20love%20a%20commission.%20Here%27s%20what%20I%27m%20thinking%3A">Email me</a>
+        <a class="btn secondary" href="https://venmo.com/swimmer_1" target="_blank" rel="noopener">Pay/Tip/Donate on Venmo</a>
+        <a class="btn" href="https://forms.gle/PLACEHOLDERFORMID" target="_blank" rel="noopener">Commission Request Form</a>
+        <span class="note">Replace the Google Form URL with your real link (Google Forms → Send → Link).</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll('#gallery .card').forEach(card => {
+      const data = {
+        title: card.dataset.title,
+        price: card.dataset.price,
+        size: card.dataset.size,
+        medium: card.dataset.medium,
+        img: card.dataset.img,
+        sku: card.dataset.sku,
+      };
+      card.querySelector('[data-buy]').addEventListener('click', (e) => {
+        e.preventDefault();
+        const mail = 'gabesanchez2018@gmail.com';
+        const subject = encodeURIComponent(`Buy: ${data.title} (${data.sku})`);
+        const body = encodeURIComponent([
+          `Hi Gabriel,`,
+          `I want to purchase: ${data.title} (${data.sku}).`,
+          `Price: ${data.price}`,
+          `Medium: ${data.medium}`,
+          `Size: ${data.size}`,
+          '',
+          'Shipping address:',
+          '',
+          'Payment: I can pay via Venmo (@swimmer_1) after confirmation.',
+          '',
+          'Thanks!'
+        ].join('\n'));
+        window.location.href = `mailto:${mail}?subject=${subject}&body=${body}`;
+      });
+    });
+  </script>
+</body>
+</html>
